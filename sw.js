@@ -2,7 +2,7 @@
    方針: 先に端末に残した版をすぐ出し、裏でネットから新しい版を取って入れ替えておく。
    そのため、更新を push したあとは「1回開いて、もう1回開き直す」と新しい版になる。
    ファイルを足したり名前を変えたりしたときは、FILES と VERSION を直す。 */
-const VERSION = 'dopagaki-v4';
+const VERSION = 'nogaki-v1';
 const FILES = [
   './',
   'index.html',
@@ -44,10 +44,11 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
-// 古い版の置き場を消す
+// 古い版の置き場を消す。sis-works.github.io の上のほかのアプリ（同じ場所に置き場を持つ）を消さないよう、
+// このゲームの名前（nogaki- と、前の名前の dopagaki-）で始まる置き場だけを消す
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => /^(nogaki|dopagaki)-/.test(k) && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
