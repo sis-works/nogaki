@@ -1,0 +1,21 @@
+/* なかよし牧場の見た目: 桃色の空と牧場、まん中に大きな犬のポチ。なでると目を細め、舌を出し、しっぽが速くなる */
+:root{--bg:#ff8fb1;--acc:#ffb3cc;--deep:#b8406a;--hd:#fff;--item:#fff4f7}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#dog{transform-box:view-box;transform-origin:200px 290px}
+#tail{transform-box:view-box;transform-origin:262px 256px;animation:wag .6s ease-in-out infinite alternate}
+#ec,#tongue{display:none}
+.blush{opacity:0;transition:opacity .3s}
+.pet #eo{display:none}
+.pet #ec,.pet #tongue{display:inline}
+.pet .blush{opacity:.7}
+.pet #tail{animation-duration:.16s}
+.pet #dog{animation:nuzzle .5s ease-in-out infinite alternate}
+#hand{position:absolute;left:0;top:0;z-index:5;width:44px;height:44px;pointer-events:none;opacity:0;transition:opacity .15s}
+#hand svg{width:100%;height:100%}
+.pet #hand{opacity:1}
+#hint{position:absolute;left:50%;bottom:10px;z-index:5;translate:-50% 0;white-space:nowrap;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:2px 14px;font-size:16px;box-shadow:0 4px 0 var(--ink);pointer-events:none;transition:opacity .3s}
+.pet #hint,.gyu #hint{opacity:0}
+.gyu .kid{animation-duration:.35s}
+@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
+@keyframes nuzzle{from{transform:translateY(0)}to{transform:translateY(-4px) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){#tail,.pet #dog{animation:none}}

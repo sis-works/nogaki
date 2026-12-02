@@ -1,0 +1,19 @@
+/* ランナーズハイの見た目: 陸上競技場の赤い走路と、流れていく丘と木。
+   壁の手前はふちが赤く、ハイになると空が淡い虹色になる */
+:root{--bg:#f26b2a;--acc:#b8f07a;--deep:#8a3510;--hd:#fff;--item:#fff3ea}
+#sky{position:absolute;inset:0;background:linear-gradient(#7fd0ff,#d6f1ff 70%,#fff0c2);transition:background .8s}
+.high #sky{background:linear-gradient(#ffd1f0,#fff6b8 50%,#c8f7ff)}
+#far{position:absolute;left:0;right:0;bottom:30%;height:26%;background-repeat:repeat-x;background-size:600px 100%}
+#mid{position:absolute;left:0;right:0;bottom:28%;height:20%;background-repeat:repeat-x;background-size:300px 100%;background-position-y:bottom}
+#track{position:absolute;left:0;right:0;bottom:0;height:31%;border-top:4px solid var(--ink);
+background:repeating-linear-gradient(90deg,transparent 0 116px,rgba(255,255,255,.75) 116px 122px),linear-gradient(#c8553d 0 31%,#fff 31% 34%,#c8553d 34% 64%,#fff 64% 67%,#c8553d 67%)}
+#runner{position:absolute;left:38%;bottom:14%;z-index:3;width:calc(var(--k)*84px);translate:-50% 0}
+#runner svg{display:block;width:100%;height:auto;overflow:visible}
+#runner .lg{transform-box:fill-box;transform-origin:50% 0;transition:transform .08s}
+#runner.sl .lgL,#runner.sr .lgR{transform:rotate(28deg)}
+#runner.sl .lgR,#runner.sr .lgL{transform:rotate(-22deg)}
+#pain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(200,0,30,0) 42%,rgba(200,0,30,.75))}
+#feet{position:absolute;left:0;right:0;bottom:10px;z-index:5;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none}
+#feet span{min-width:88px;text-align:center;font-size:17px;padding:4px 12px;border:3px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.55);color:var(--ink)}
+#feet span.next{background:#fff;box-shadow:0 4px 0 var(--ink)}
+#feet::after{content:"";position:absolute;left:50%;bottom:-10px;top:-400px;border-left:3px dashed rgba(255,255,255,.55)}

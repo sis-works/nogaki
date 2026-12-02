@@ -1,0 +1,21 @@
+/* ギリギリ工場の見た目: 工事現場。黄色と黒のしま、赤い回転灯。ゾーン中は回転灯が速くなり、ふちが赤く光る */
+:root{--bg:#ffcf1a;--acc:#ff7a2f;--deep:#6b5200;--hd:#1d0710;--item:#fff8e0}
+h1,#gauge span{text-shadow:2px 2px 0 #fff}
+#stage{background:linear-gradient(#f6f1e4,#e8e1cf)}
+#stage::before,#stage::after{content:"";position:absolute;left:0;right:0;height:16px;z-index:1;background:repeating-linear-gradient(-45deg,#1d0710 0 14px,#ffcf1a 14px 28px)}
+#stage::before{top:0}
+#stage::after{bottom:0}
+#arena{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#lamps{position:absolute;inset:0;z-index:1;pointer-events:none}
+#lamps i{position:absolute;top:22px;width:26px;height:26px;border-radius:50%;background:#ff2b4f;border:3px solid #1d0710;animation:lamp 1s steps(2) infinite}
+#lamps i:first-child{right:52px}
+#lamps i:last-child{right:16px;animation-delay:-.5s}
+.zone #lamps i{animation-duration:.25s}
+#flash{position:absolute;inset:0;z-index:3;background:#ff2b4f;opacity:0;pointer-events:none}
+.zone #stage{box-shadow:inset 0 0 0 6px #ff2b4f,inset 0 0 40px rgba(255,43,79,.6)}
+#hint{position:absolute;left:50%;top:50%;z-index:5;translate:-50% -50%;width:min(86%,320px);text-align:center;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:0 5px 0 var(--ink);pointer-events:none}
+#hint b{display:block;font-size:24px;line-height:1.2}
+#hint small{display:block;font-size:14px;font-weight:800;margin-top:4px}
+.running #hint{display:none}
+@keyframes lamp{50%{background:#7a0820}}
+@media (prefers-reduced-motion:reduce){#lamps i{animation:none}}

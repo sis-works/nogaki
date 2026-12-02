@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>脳内物質ガキ工場</title>
+<meta name="description" content="ドパミン、セロトニン、オキシトシン、アドレナリン、エンドルフィン、メラトニン。6つの脳内物質の冗談ゲーム。">
+<meta name="theme-color" content="#ffffff">
+<!-- ホーム画面に追加したとき: 名前、アイコン、ブラウザの枠なしで開く -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="脳内ガキ工場">
+<!-- LINE などにリンクを貼ったときの題名・説明・画像（画像は絶対URLが必要） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="脳内物質ガキ工場">
+<meta property="og:description" content="6つの脳内物質の冗談ゲーム。連打、なでる、よける、走る、寝かしつける。">
+<meta property="og:url" content="https://sis-works.github.io/dopagaki/">
+<meta property="og:image" content="https://sis-works.github.io/dopagaki/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header>
+<h1 class="dg">脳内物質ガキ工場</h1>
+<p>遊ぶ工場をえらんでください。どれも、その脳内物質が出る仕組みを大げさにまねた冗談のゲームです。</p>
+<div class="stripe" aria-hidden="true"><i style="--c:#e3143c"></i><i style="--c:#3fa9e6"></i><i style="--c:#ff8fb1"></i><i style="--c:#ffcf1a"></i><i style="--c:#f26b2a"></i><i style="--c:#2b2f63"></i></div>
+</header>
+<main class="grid">
+<a class="card" href="dopamine/" style="--c:#e3143c;--t:#fff;--d:#ffe14a;--l:#1d0710">
+<span class="disc dg" aria-hidden="true">ド</span><span class="chem">ドパミン</span>
+<b class="dg">ドパガキ<wbr>量産工場</b><small>連打して量産する。光と音がうるさい。</small>
+<span class="prog" data-key="dopagaki-v1">まだ遊んでいません</span></a>
+<a class="card" href="serotonin/" style="--c:#3fa9e6;--t:#1d0710;--d:#ffd66b;--l:#1d0710">
+<span class="disc dg" aria-hidden="true">セ</span><span class="chem">セロトニン</span>
+<b class="dg">ととのい村</b><small>太陽の拍に合わせて押す。連打すると減る。</small>
+<span class="prog" data-key="serotonin-v1">まだ遊んでいません</span></a>
+<a class="card" href="oxytocin/" style="--c:#ff8fb1;--t:#1d0710;--d:#fff;--l:#1d0710">
+<span class="disc dg" aria-hidden="true">オ</span><span class="chem">オキシトシン</span>
+<b class="dg">なかよし牧場</b><small>長押しで犬をなでる。長くなでるほど増える。</small>
+<span class="prog" data-key="oxytocin-v1">まだ遊んでいません</span></a>
+<a class="card" href="adrenaline/" style="--c:#ffcf1a;--t:#1d0710;--d:#1d0710;--l:#ffcf1a">
+<span class="disc dg" aria-hidden="true">ア</span><span class="chem">アドレナリン</span>
+<b class="dg">ギリギリ工場</b><small>落ちてくる通知を、すれすれでよける。</small>
+<span class="prog" data-key="adrenaline-v1">まだ遊んでいません</span></a>
+<a class="card" href="endorphin/" style="--c:#f26b2a;--t:#1d0710;--d:#b8f07a;--l:#1d0710">
+<span class="disc dg" aria-hidden="true">エ</span><span class="chem">エンドルフィン</span>
+<b class="dg">ランナーズハイ</b><small>左右交互に押して走る。50歩で楽になる。</small>
+<span class="prog" data-key="endorphin-v1" data-unit="m">まだ遊んでいません</span></a>
+<a class="card" href="melatonin/" style="--c:#2b2f63;--t:#fff;--d:#f6e7a6;--l:#1d0710">
+<span class="disc dg" aria-hidden="true">メ</span><span class="chem">メラトニン</span>
+<b class="dg">おやすみ工場</b><small>子どもを寝かしつける。1晩で8時間お休み。</small>
+<span class="prog" data-key="melatonin-v1" data-lock="1">まだ遊んでいません</span></a>
+</main>
+<footer>
+<p>記録はこの端末のブラウザの中に、工場ごとに保存されます。別の端末へは、各工場の記録の画面にある「引き継ぎコード」で移せます。</p>
+<p>どの工場も、遊んで10分ごとに休けいのお知らせが出ます。</p>
+</footer>
+<script src="hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* おやすみ工場の見た目: 夜の子ども部屋。窓に月と星、布団に入った子どもたち。
+   スマホを見ている子だけ顔が青く光る。寝た子が増えるほど部屋が暗くなる */
+:root{--bg:#2b2f63;--acc:#f6e7a6;--deep:#14163a;--hd:#fff;--item:#eef0fb}
+#room{position:absolute;inset:0;background:linear-gradient(#3a3f7a,#2b2f63)}
+#win{position:absolute;right:7%;top:9%;width:min(42%,220px);aspect-ratio:4/3;background:linear-gradient(#0f1238,#26306e);border:6px solid #c9a46a;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--ink),0 0 0 3px var(--ink)}
+#win::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:5px solid #c9a46a}
+#moon{position:absolute;right:16%;top:14%;width:30%;aspect-ratio:1;border-radius:50%;background:#f6e7a6;box-shadow:0 0 20px #f6e7a6,inset -10px -4px 0 #e6d28a}
+#win i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:tw 2s ease-in-out infinite alternate}
+#floor{position:absolute;left:0;right:0;bottom:0;height:52%;background:#46407a;border-top:4px solid var(--ink)}
+#beds{position:absolute;inset:0;z-index:2}
+.bed{position:absolute;width:calc(var(--k)*74px);translate:-50% 0;padding:0;border:0;background:none}
+.bed::before{content:"";position:absolute;left:-8%;right:-8%;bottom:-6%;height:34%;background:#f4f1ea;border:3px solid var(--ink);border-radius:12px;z-index:-1}
+.bed svg{display:block;width:100%;height:auto;overflow:visible}
+.bed.on::after{content:"";position:absolute;left:50%;top:-20%;width:140%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(rgba(63,243,255,.35),rgba(63,243,255,0) 65%);z-index:-1;pointer-events:none}
+#dark{position:absolute;inset:0;z-index:4;background:#05061a;opacity:.1;pointer-events:none;transition:opacity .6s}
+#lock{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;color:#fff;padding:16px;pointer-events:none}
+#lock[hidden]{display:none}
+#bigmoon{width:72px;height:72px;border-radius:50%;background:#f6e7a6;box-shadow:0 0 30px #f6e7a6,inset -16px -6px 0 #e6d28a}
+#lock b{font-size:24px;line-height:1.2;text-shadow:2px 2px 0 var(--ink)}
+#lockT{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;background:rgba(29,7,16,.6);border-radius:999px;padding:2px 12px}
+#lock small{font-size:14px;font-weight:800}
+@keyframes tw{to{opacity:.3}}
+@media (prefers-reduced-motion:reduce){#win i{animation:none}}

@@ -1,0 +1,13 @@
+/* ととのい村の見た目: 朝の空と丘。色数をしぼって静かに。太陽が拍に合わせてふくらむ */
+:root{--bg:#3fa9e6;--acc:#ffd66b;--deep:#1d5f86;--hd:#fff;--item:#eef6fa}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#sun{transform-box:fill-box;transform-origin:center}
+#rays{transform-box:view-box;transform-origin:200px 135px;animation:spin 40s linear infinite}
+#warm{opacity:0;transition:opacity 1.2s}
+.zen #warm{opacity:1}
+.zen #rays{animation-duration:12s}
+.kid{animation:sway 1s ease-in-out infinite alternate;transform-origin:50% 100%}
+.zen .kid{animation-duration:2s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#rays{animation:none}}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ドパガキ量産工場</title>
+<meta name="description" content="スマホを連打してドパガキを量産する、冗談の連打・放置ゲーム。">
+<meta name="theme-color" content="#e3143c">
+<!-- ホーム画面に追加したとき: 名前、アイコン、ブラウザの枠なしで開く -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="脳内ガキ工場">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<main id="play">
+<header>
+<a class="ib" href="../" aria-label="工場の一覧へもどる"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 class="dg">ドパガキ量産工場</h1>
+<button class="ib" id="snd" aria-label="音のオンとオフ"><svg viewBox="0 0 24 24" id="sndI"></svg></button>
+<button class="ib" id="mbtn" aria-label="記録と設定"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div id="stage">
+<svg id="rays" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+<div id="glow"></div>
+<div id="cnt"><div id="num" class="dg"><span id="nv">0</span><small>人</small></div><div id="rate">毎秒 0人 量産中</div></div>
+<div id="crowd"></div>
+<div id="pw"><button id="phone" aria-label="スマホを連打してドパガキを量産">
+<svg viewBox="0 0 120 220" aria-hidden="true">
+<defs>
+<clipPath id="scr"><rect x="12" y="20" width="96" height="178" rx="8"/></clipPath>
+<linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a6b"/><stop offset="1" stop-color="#3a0a3f"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#d98a00"/></linearGradient>
+</defs>
+<ellipse cx="60" cy="214" rx="44" ry="5" fill="#000" opacity=".3"/>
+<rect x="4" y="4" width="112" height="204" rx="18" fill="#1d0710"/>
+<rect x="6.5" y="6.5" width="107" height="199" rx="16" fill="none" stroke="#6a3046" stroke-width="2"/>
+<g clip-path="url(#scr)">
+<rect x="12" y="20" width="96" height="178" fill="url(#sg)"/>
+<g id="feed" class="feed"></g>
+<path d="M12 130L108 40V20H12Z" fill="#fff" opacity=".08"/>
+<path class="hrt" d="M98 152c-6-5-9-8-9-11a4.5 4.5 0 0 1 9-2a4.5 4.5 0 0 1 9 2c0 3-3 6-9 11z" fill="#ff2b4f" stroke="#fff" stroke-width="1.5"/>
+<circle cx="98" cy="172" r="5" fill="#fff"/>
+</g>
+<rect x="46" y="9" width="28" height="6" rx="3" fill="#000"/>
+<g transform="translate(102 12)"><circle r="15" fill="#e3143c" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="'M PLUS Rounded 1c',sans-serif">99+</text></g>
+</svg></button></div>
+<div id="combo" class="dg"><span id="cv"></span><small id="cm"></small></div>
+<div id="ftag" class="dg">フィーバー ×7 のこり<span id="fs">8</span>秒</div>
+<button id="gold" aria-label="金のスマホ"><svg viewBox="0 0 40 60" aria-hidden="true"><rect x="4" y="4" width="32" height="52" rx="7" fill="url(#gg)" stroke="#1d0710" stroke-width="3"/><rect x="9" y="11" width="22" height="34" rx="3" fill="#fff8c8" stroke="#1d0710" stroke-width="2"/><path d="M20 17l3 7 7 .8-5.3 4.8 1.6 7-6.3-3.6-6.3 3.6 1.6-7L10 24.8l7-.8z" fill="#ffc21a" stroke="#1d0710" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+</div>
+<div id="gauge"><span>ドーパミン</span><div class="bar"><i id="gf"></i></div></div>
+</main>
+<aside id="shop">
+<div class="sh"><h2 class="dg">量産設備</h2><div class="qty" role="group" aria-label="買う数"><button data-q="1">1つ</button><button data-q="10">10こ</button></div></div>
+<div id="list"></div>
+</aside>
+</div>
+<canvas id="fx"></canvas>
+<div id="toast" role="status"><b id="tt" class="dg"></b><span id="ts"></span></div>
+<div id="menu" hidden><div class="panel" role="dialog" aria-label="記録">
+<h2 class="dg">記録</h2>
+<dl id="stats"></dl>
+<p class="note">冗談のゲームです。遊んで10分ごとに休けいのお知らせが出ます。</p>
+<div class="xfer">
+<label for="code">引き継ぎコード</label>
+<textarea id="code" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+<div class="row"><button id="copy" class="btn ghost">コピー</button><button id="load" class="btn ghost">読み込む</button></div>
+<p class="note" id="xmsg" role="status">コードを控えておくと、別の端末や記録が消えたあとでも続きから遊べます。続きから遊ぶときは、上の欄にコードを貼り付けて「読み込む」を押してください。</p>
+</div><div class="row"><button id="reset" class="btn ghost">はじめから</button><button id="close" class="btn">閉じる</button></div>
+</div></div>
+<script src="game.js"></script>
+</body>
+</html>
